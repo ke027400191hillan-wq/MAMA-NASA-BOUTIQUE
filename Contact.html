@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us | Mama NASA Boutique</title>
+  <meta name="description" content="Get in touch with Mama NASA Boutique in Sena, Mfangano Island, Kenya. Visit our boutique or contact us online.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ===== CSS VARIABLES - MATCHING PROJECT ===== */
+    :root {
+      --cream: #fdf8f3;
+      --rose: #b76e79;
+      --rose-dark: #9a5a63;
+      --soft-rose: #e8cfcf;
+      --gold: #c6a75e;
+      --dark: #2b2b2b;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --transition: all 0.3s ease;
+      
+      /* Component variables */
+      --color-primary: var(--dark);
+      --color-secondary: var(--white);
+      --color-accent: var(--gold);
+      --color-accent-hover: #b89a6e;
+      --color-bg: var(--cream);
+      --color-bg-alt: var(--soft-rose);
+      --color-text: var(--dark);
+      --color-text-muted: #6b6b6b;
+      --color-border: #e5e0d8;
+      --color-success: #27ae60;
+      --color-sale: #e74c3c;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.1);
+      --shadow-lg: 0 16px 48px rgba(0,0,0,0.12);
+      --border-radius: 16px;
+      --container-width: 1400px;
+      --header-height: 80px;
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-top: var(--header-height);
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+    a { text-decoration: none; color: inherit; transition: var(--transition); }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== UTILITIES ===== */
+    .container { max-width: var(--container-width); margin: 0 auto; padding: 0 24px; }
+    .text-center { text-align: center; }
+    .grid { display: grid; gap: 40px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+    /* ===== STICKY HEADER ===== */
+    .main-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-height);
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .main-header.scrolled {
+      height: 70px;
+      box-shadow: var(--shadow-md);
+      background: rgba(255, 255, 255, 0.98);
+    }
+    
+    .header-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--rose);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: 2px;
+    }
+    .header-logo:hover { color: var(--rose-dark); transform: translateY(-2px); }
+    .header-logo i { color: var(--gold); }
+    
+    .header-nav { display: flex; gap: 30px; }
+    .header-nav a {
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--dark);
+      position: relative;
+      padding: 5px 0;
+    }
+    .header-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--rose);
+      transition: var(--transition);
+    }
+    .header-nav a:hover::after,
+    .header-nav a.active::after { width: 100%; }
+    .header-nav a:hover,
+    .header-nav a.active { color: var(--rose); }
+    
+    .header-actions { display: flex; gap: 20px; align-items: center; }
+    .icon-btn {
+      font-size: 1.1rem;
+      color: var(--dark);
+      position: relative;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+    .icon-btn:hover { color: var(--rose); background: var(--soft-rose); }
+    .badge-count {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--rose);
+      color: var(--white);
+      font-size: 0.65rem;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    /* ===== FLOATING HOME BUTTON ===== */
+    .floating-home-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: var(--rose);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: var(--shadow-lg);
+      z-index: 999;
+      transition: var(--transition);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      border: 2px solid var(--gold);
+    }
+    .floating-home-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .floating-home-btn:hover {
+      background: var(--gold);
+      color: var(--white);
+      transform: translateY(-5px) rotate(360deg);
+      box-shadow: 0 10px 25px rgba(198, 167, 94, 0.4);
+    }
+    .floating-home-btn::after {
+      content: 'Home';
+      position: absolute;
+      right: 70px;
+      background: var(--dark);
+      color: var(--white);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-family: 'Montserrat', sans-serif;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .floating-home-btn:hover::after {
+      opacity: 1;
+      visibility: visible;
+      right: 75px;
+    }
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb {
+      padding: 20px 0;
+      background: var(--soft-rose);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .breadcrumb-list {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .breadcrumb-item { font-size: 0.9rem; color: var(--color-text-muted); }
+    .breadcrumb-item a { color: var(--color-text-muted); transition: var(--transition); }
+    .breadcrumb-item a:hover { color: var(--rose); }
+    .breadcrumb-item.active { color: var(--rose); font-weight: 600; }
+    .breadcrumb-separator { color: var(--color-border); font-size: 0.8rem; }
+
+    /* ===== PAGE HEADER ===== */
+    .page-header {
+      padding: 80px 0 60px;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--soft-rose) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(198,167,94,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .page-header-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+      color: var(--color-primary);
+      animation: fadeInUp 0.8s ease;
+    }
+    .page-subtitle {
+      font-size: 1.1rem;
+      color: var(--color-text-muted);
+      line-height: 1.8;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    .contact-section { padding: 0 0 80px; }
+    
+    /* Contact Grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 50px;
+      align-items: start;
+    }
+    
+    /* Contact Info Cards */
+    .contact-info {
+      background: var(--white);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 120px;
+    }
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 24px;
+      color: var(--dark);
+      position: relative;
+      padding-bottom: 12px;
+    }
+    .contact-info h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+    
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .contact-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--soft-rose);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--rose);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .contact-details h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--dark);
+    }
+    .contact-details p,
+    .contact-details a {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+    .contact-details a:hover { color: var(--rose); }
+    
+    /* Social Links */
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .social-link {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--soft-rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--rose);
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      background: var(--rose);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+    
+    /* Business Hours */
+    .hours-list {
+      margin-top: 16px;
+    }
+    .hours-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+    .hours-item.today {
+      color: var(--rose);
+      font-weight: 600;
+    }
+    
+    /* Contact Form */
+    .contact-form-wrapper {
+      background: var(--white);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+    }
+    .contact-form-wrapper h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+    .contact-form-wrapper > p {
+      color: var(--color-text-muted);
+      margin-bottom: 32px;
+    }
+    
+    .form-group {
+      margin-bottom: 24px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+    .form-group label .required {
+      color: var(--color-sale);
+      margin-left: 2px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+      background: var(--color-bg);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.1);
+    }
+    .form-control.error {
+      border-color: var(--color-sale);
+    }
+    .error-message {
+      color: var(--color-sale);
+      font-size: 0.85rem;
+      margin-top: 6px;
+      display: none;
+    }
+    .error-message.show { display: block; }
+    
+    textarea.form-control {
+      min-height: 150px;
+      resize: vertical;
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    .btn-submit {
+      width: 100%;
+      padding: 16px 32px;
+      background: var(--rose);
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-submit:hover {
+      background: var(--rose-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .btn-submit:disabled {
+      background: var(--color-text-muted);
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-submit.loading::after {
+      content: '';
+      width: 20px;
+      height: 20px;
+      border: 2px solid transparent;
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    
+    /* Success Message */
+    .form-success {
+      display: none;
+      background: rgba(39, 174, 96, 0.1);
+      border: 1px solid var(--color-success);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+      color: var(--color-success);
+      text-align: center;
+    }
+    .form-success.show { display: block; animation: fadeIn 0.3s ease; }
+    
+    /* Map Section */
+    .map-section {
+      margin-top: 80px;
+      background: var(--white);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .map-header {
+      padding: 24px 40px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .map-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--dark);
+    }
+    .map-container {
+      height: 400px;
+      background: var(--soft-rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-muted);
+      font-size: 1.1rem;
+    }
+    .map-placeholder {
+      text-align: center;
+      padding: 20px;
+    }
+    .map-placeholder i {
+      font-size: 3rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    
+    /* FAQ Section */
+    .faq-section {
+      padding: 80px 0;
+      background: var(--white);
+    }
+    .faq-section .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+    .faq-section .section-subtitle {
+      text-align: center;
+      color: var(--color-text-muted);
+      margin-bottom: 50px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .faq-item {
+      background: var(--color-bg);
+      border-radius: 12px;
+      padding: 24px;
+      transition: var(--transition);
+    }
+    .faq-item:hover {
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-3px);
+    }
+    .faq-question {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .faq-question i {
+      color: var(--gold);
+    }
+    .faq-answer {
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    
+    /* Newsletter Banner */
+    .newsletter-banner {
+      background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%);
+      padding: 80px 24px;
+      margin-top: 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .newsletter-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+    .newsletter-content {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .newsletter-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .newsletter-text {
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 32px;
+      font-size: 1.05rem;
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 12px;
+      max-width: 500px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .newsletter-input {
+      flex: 1;
+      min-width: 250px;
+      padding: 16px 24px;
+      border: none;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: var(--transition);
+    }
+    .newsletter-input:focus {
+      box-shadow: 0 0 0 3px rgba(198,167,94,0.3);
+    }
+    .btn-subscribe {
+      padding: 16px 32px;
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-subscribe:hover {
+      background: var(--white);
+      color: var(--rose);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Footer */
+    .footer-simple {
+      background: var(--dark);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.9rem;
+    }
+    .footer-simple a {
+      color: var(--gold);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .footer-simple a:hover { color: var(--white); }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 992px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-info { position: static; }
+      .main-header { padding: 0 20px; }
+      .header-nav { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .form-row { grid-template-columns: 1fr; }
+      .contact-info,
+      .contact-form-wrapper { padding: 30px 24px; }
+      .page-header { padding: 60px 0 40px; }
+      .page-title { font-size: 2rem; }
+      .floating-home-btn { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 1.2rem; }
+      .map-container { height: 300px; }
+    }
+
+    @media (max-width: 480px) {
+      .header-logo { font-size: 1.4rem; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-input, .btn-subscribe { width: 100%; }
+    }
+
+    /* Animations */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- ===== STICKY HEADER ===== -->
+  <header class="main-header" id="mainHeader">
+    <a href="index.html" class="header-logo" title="Go to Homepage">
+      <i class="fas fa-gem"></i>
+      MAMA <span>NASA</span>
+    </a>
+
+    <nav class="header-nav">
+      <a href="home.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="New Arrivals.html">New Arrivals</a>
+      <a href="About.html">About</a>
+      <a href="Contact.html" class="active">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="icon-btn" title="Search"><i class="fas fa-search"></i></div>
+      <div class="icon-btn" title="Wishlist">
+        <i class="far fa-heart"></i>
+        <span class="badge-count">2</span>
+      </div>
+      <div class="icon-btn" title="Cart">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge-count">1</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <div class="container">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="home.html"><i class="fas fa-home"></i> Home</a></li>
+        <li class="breadcrumb-separator"><i class="fas fa-chevron-right"></i></li>
+        <li class="breadcrumb-item active">Contact Us</li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-content text-center">
+        <h1 class="page-title">GET IN TOUCH</h1>
+        <p class="page-subtitle">
+          We'd love to hear from you! Visit our boutique in Sena, message us on WhatsApp, or send us an email.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTACT SECTION -->
+  <main class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        
+        <!-- Contact Info (Left Column) -->
+        <aside class="contact-info fade-in">
+          <h3>Contact Information</h3>
+          
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-details">
+              <h4>Visit Our Boutique</h4>
+              <p>Sena Trading Centre, Mfangano Island<br>Homa Bay County, Kenya</p>
+              <a href="https://www.google.com/maps/place/Sena,+Mfangano+Island" target="_blank" style="color: var(--rose); font-weight: 500; margin-top: 4px; display: inline-block;">
+                <i class="fas fa-directions"></i> Get Directions
+              </a>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="contact-details">
+              <h4>Call or WhatsApp</h4>
+              <p><a href="tel:+254700000000">+254 700 000 000</a><br>
+              <a href="https://wa.me/254700000000" target="_blank" style="color: var(--rose);">
+                <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+              </a></p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-details">
+              <h4>Email Us</h4>
+              <p><a href="mailto:info@mamanasa.co.ke">info@mamanasa.co.ke</a><br>
+              <a href="mailto:support@mamanasa.co.ke">support@mamanasa.co.ke</a></p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div class="contact-details">
+              <h4>Business Hours</h4>
+              <div class="hours-list">
+                <div class="hours-item today"><span>Monday - Friday</span><span>9:00 AM - 7:00 PM</span></div>
+                <div class="hours-item"><span>Saturday</span><span>10:00 AM - 6:00 PM</span></div>
+                <div class="hours-item"><span>Sunday</span><span>Closed</span></div>
+              </div>
+            </div>
+          </div>
+          
+          <div style="margin-top: 32px;">
+            <h4 style="margin-bottom: 16px; font-size: 1rem;">Follow Us</h4>
+          </div>
+        </aside>
+        
+        <!-- Contact Form (Right Column) -->
+        <div class="contact-form-wrapper fade-in">
+          <h3>Send Us a Message</h3>
+          <p>Fill out the form below and we'll get back to you within 24 hours.</p>
+          
+          <!-- Success Message -->
+          <div class="form-success" id="formSuccess">
+            <i class="fas fa-check-circle"></i> Thank you! Your message has been sent successfully. We'll contact you soon.
+          </div>
+          
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Enter your name" required>
+                <div class="error-message" id="nameError">Please enter your name</div>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="your@email.com" required>
+                <div class="error-message" id="emailError">Please enter a valid email</div>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="form-control" placeholder="+254 7XX XXX XXX">
+              </div>
+              <div class="form-group">
+                <label for="subject">Subject <span class="required">*</span></label>
+                <select id="subject" name="subject" class="form-control" required>
+                  <option value="">Select a subject</option>
+                  <option value="order">Order Inquiry</option>
+                  <option value="shipping">Shipping & Delivery</option>
+                  <option value="returns">Returns & Exchanges</option>
+                  <option value="wholesale">Wholesale Inquiry</option>
+                  <option value="other">Other</option>
+                </select>
+                <div class="error-message" id="subjectError">Please select a subject</div>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Your Message <span class="required">*</span></label>
+              <textarea id="message" name="message" class="form-control" placeholder="How can we help you?" required></textarea>
+              <div class="error-message" id="messageError">Please enter your message</div>
+            </div>
+            
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+        
+      </div>
+    </div>
+  </main>
+
+  <!-- MAP SECTION -->
+  <section class="map-section">
+    <div class="map-header">
+      <h3><i class="fas fa-map-marked-alt" style="color: var(--gold); margin-right: 10px;"></i>Find Us in Sena</h3>
+    </div>
+    <div class="map-container">
+      <div class="map-placeholder">
+        <i class="fas fa-map-location-dot"></i>
+        <p style="margin-top: 16px;"><strong>Mama NASA Boutique</strong><br>
+        Sena Trading Centre, Mfangano Island<br>
+        Homa Bay County, Kenya</p>
+        <a href="https://www.google.com/maps/place/Sena,+Mfangano+Island" target="_blank" class="btn" style="margin-top: 20px; background: var(--rose); color: white; padding: 10px 24px; border-radius: 50px; display: inline-flex; align-items: center; gap: 8px;">
+          <i class="fas fa-directions"></i> Open in Google Maps
+        </a>
+      </div>
+      <!-- 
+      To add real Google Maps:
+      1. Go to https://www.google.com/maps
+      2. Search "Sena, Mfangano Island"
+      3. Click "Share" → "Embed a map"
+      4. Copy the iframe code and replace this div
+      -->
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="faq-section">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">Quick answers to common questions about shopping with us</p>
+      
+      <div class="faq-grid">
+        <div class="faq-item fade-in">
+          <div class="faq-question"><i class="fas fa-shipping-fast"></i> Do you deliver to mainland Kenya?</div>
+          <p class="faq-answer">Yes! We offer reliable delivery services to all major towns in Kenya. Delivery fees vary by location and are calculated at checkout.</p>
+        </div>
+        
+        <div class="faq-item fade-in">
+          <div class="faq-question"><i class="fas fa-undo"></i> What is your return policy?</div>
+          <p class="faq-answer">We accept returns within 7 days of delivery for unworn items with original tags. Please contact us first to initiate a return.</p>
+        </div>
+        
+        <div class="faq-item fade-in">
+          <div class="faq-question"><i class="fas fa-money-bill-wave"></i> What payment methods do you accept?</div>
+          <p class="faq-answer">We accept M-Pesa, bank transfers, and cash on delivery for orders within Homa Bay County. International orders can pay via PayPal.</p>
+        </div>
+        
+        <div class="faq-item fade-in">
+          <div class="faq-question"><i class="fas fa-ruler-combined"></i> How do I know my size?</div>
+          <p class="faq-answer">Check our detailed Size Guide on each product page. If you're unsure, message us on WhatsApp with your measurements for personalized advice!</p>
+        </div>
+        
+        <div class="faq-item fade-in">
+          <div class="faq-question"><i class="fas fa-gift"></i> Do you offer gift wrapping?</div>
+          <p class="faq-answer">Yes! Add a gift note at checkout and we'll wrap your order beautifully with our signature Mama NASA packaging at no extra cost.</p>
+        </div>
+        
+        <div class="faq-item fade-in">
+          <div class="faq-question"><i class="fas fa-store"></i> Can I visit your boutique?</div>
+          <p class="faq-answer">Absolutely! We welcome visitors at our Sena boutique. Check our business hours above, and feel free to call ahead to ensure your favorite items are in stock.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER BANNER -->
+  <section class="newsletter-banner">
+    <div class="newsletter-content">
+      <h2 class="newsletter-title">Stay in the Loop</h2>
+      <p class="newsletter-text">
+        Subscribe for exclusive offers, new arrival alerts, and styling tips. Get 15% off your first order!
+      </p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" class="newsletter-input" placeholder="Enter your email address" required aria-label="Email address">
+        <button type="submit" class="btn-subscribe">
+          <i class="fas fa-paper-plane"></i> Subscribe
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-simple">
+    <p>© 2026 Mama Nasa Boutique. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+  </footer>
+
+  <!-- FLOATING HOME BUTTON -->
+  <a href="home.html" class="floating-home-btn" id="floatingHomeBtn" title="Back to Home">
+    <i class="fas fa-home"></i>
+  </a>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // ===== HEADER SCROLL EFFECT =====
+    const header = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // ===== FLOATING HOME BUTTON VISIBILITY =====
+    const floatingBtn = document.getElementById('floatingHomeBtn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        floatingBtn.classList.add('visible');
+      } else {
+        floatingBtn.classList.remove('visible');
+      }
+    });
+
+    // ===== SCROLL ANIMATIONS =====
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ===== CONTACT FORM VALIDATION & SUBMISSION =====
+    const contactForm = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formSuccess = document.getElementById('formSuccess');
+    
+    // Real-time validation
+    const formFields = ['name', 'email', 'subject', 'message'];
+    
+    formFields.forEach(fieldId => {
+      const field = document.getElementById(fieldId);
+      if (field) {
+        field.addEventListener('blur', () => validateField(fieldId));
+        field.addEventListener('input', () => {
+          if (field.classList.contains('error')) {
+            validateField(fieldId);
+          }
+        });
+      }
+    });
+    
+    function validateField(fieldId) {
+      const field = document.getElementById(fieldId);
+      const errorEl = document.getElementById(fieldId + 'Error');
+      let isValid = true;
+      
+      if (fieldId === 'name' && field.value.trim().length < 2) {
+        isValid = false;
+      }
+      if (fieldId === 'email') {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(field.value.trim())) {
+          isValid = false;
+        }
+      }
+      if (fieldId === 'subject' && !field.value) {
+        isValid = false;
+      }
+      if (fieldId === 'message' && field.value.trim().length < 10) {
+        isValid = false;
+      }
+      
+      if (isValid) {
+        field.classList.remove('error');
+        if (errorEl) errorEl.classList.remove('show');
+      } else {
+        field.classList.add('error');
+        if (errorEl) errorEl.classList.add('show');
+      }
+      
+      return isValid;
+    }
+    
+    function validateForm() {
+      let isValid = true;
+      formFields.forEach(fieldId => {
+        if (!validateField(fieldId)) {
+          isValid = false;
+        }
+      });
+      return isValid;
+    }
+    
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      if (!validateForm()) {
+        showNotification('Please fill in all required fields correctly', 'error');
+        return;
+      }
+      
+      // Show loading state
+      submitBtn.classList.add('loading');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+      
+      // Simulate API call (replace with actual backend endpoint)
+      try {
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        
+        // Show success
+        formSuccess.classList.add('show');
+        contactForm.reset();
+        
+        // Hide success after 5 seconds
+        setTimeout(() => {
+          formSuccess.classList.remove('show');
+        }, 5000);
+        
+        showNotification('Message sent successfully! We\'ll reply within 24 hours.', 'success');
+        
+      } catch (error) {
+        showNotification('Sorry, there was an error sending your message. Please try again.', 'error');
+      } finally {
+        // Reset button
+        submitBtn.classList.remove('loading');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+      }
+    });
+
+    // ===== NEWSLETTER FORM =====
+    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = this.querySelector('input').value;
+      showNotification(`Thank you for subscribing with ${email}! Check your email for 15% off.`, 'success');
+      this.reset();
+    });
+
+    // ===== NOTIFICATION SYSTEM =====
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.style.cssText = `
+        position: fixed; top: 100px; right: 20px;
+        background: ${type === 'success' ? '#27ae60' : type === 'error' ? '#e74c3c' : '#b76e79'};
+        color: white; padding: 16px 24px; border-radius: 8px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.15); z-index: 10000;
+        font-weight: 600; animation: slideIn 0.3s ease; max-width: 350px;
+      `;
+      notification.textContent = message;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => notification.remove(), 300);
+      }, 4000);
+    }
+
+    // Add animation keyframes
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn { from { transform: translateX(400px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+      @keyframes slideOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(400px); opacity: 0; } }
+    `;
+    document.head.appendChild(style);
+
+    // ===== CLOSE MOBILE MENU ON LINK CLICK (if needed) =====
+    document.querySelectorAll('.header-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        // Close mobile menu if open (add mobile menu logic if needed)
+      });
+    });
+
+    // ===== AUTO-FOCUS FIRST FIELD ON LOAD =====
+    window.addEventListener('load', () => {
+      const firstName = document.getElementById('name');
+      if (firstName) firstName.focus();
+    });
+  </script>
+
+</body>
+</html>

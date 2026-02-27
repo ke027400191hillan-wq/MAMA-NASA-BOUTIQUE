@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Mama NASA Boutique - Elegant, Bold, Timeless Fashion for the Modern Woman">
+  <meta name="keywords" content="luxury fashion, women's boutique, elegant dresses, designer clothing">
+  <meta name="author" content="Mama NASA Boutique">
+  <title>Mama NASA Boutique | Luxury Women's Fashion</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* ===== CSS VARIABLES & RESET ===== */
+    :root {
+      --color-primary: #111111;
+      --color-secondary: #ffffff;
+      --color-accent: #c9a97e; /* Luxury gold */
+      --color-bg-light: #f6f4f1;
+      --color-bg-card: #faf9f7;
+      --color-text: #111111;
+      --color-text-muted: #666666;
+      --color-border: #e0dcd8;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md: 0 6px 20px rgba(0,0,0,0.1);
+      --shadow-lg: 0 15px 40px rgba(0,0,0,0.15);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --border-radius: 12px;
+      --container-width: 1200px;
+      --header-height: 70px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--color-bg-light);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== UTILITIES ===== */
+    .container { 
+      max-width: var(--container-width); 
+      margin: 0 auto; 
+      padding: 0 24px; 
+    }
+    .text-center { text-align: center; }
+    .section-padding { padding: 80px 0; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--color-accent);
+      border-radius: 2px;
+    }
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--color-text-muted);
+      max-width: 700px;
+      margin: 0 auto 50px;
+      line-height: 1.8;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: var(--color-primary);
+      color: var(--color-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 50px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+      border-color: var(--color-primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--color-secondary);
+      color: var(--color-secondary);
+    }
+    .btn-outline:hover {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+    }
+    .btn-accent {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+    .btn-accent:hover {
+      background: #b89a6e;
+      border-color: #b89a6e;
+      color: #fff;
+    }
+    .btn-sm { padding: 10px 24px; font-size: 0.9rem; }
+
+    /* ===== HEADER & NAVIGATION ===== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: saturate(180%) blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .header.scrolled {
+      height: 60px;
+      box-shadow: var(--shadow-md);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo span { color: var(--color-accent); }
+    
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--color-primary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      padding: 4px 0;
+      transition: var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-accent);
+      transition: var(--transition);
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width: 100%; }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--color-accent); }
+    
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav-icon:hover {
+      background: var(--color-bg-light);
+      transform: translateY(-2px);
+    }
+    .cart-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--color-accent);
+      color: #fff;
+      font-size: 0.7rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+    
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .mobile-toggle span {
+      width: 24px;
+      height: 2px;
+      background: var(--color-primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--color-secondary);
+      margin-top: var(--header-height);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(50%) contrast(105%);
+      z-index: 1;
+      transition: transform 0.7s ease;
+    }
+    .hero:hover .hero-bg { transform: scale(1.03); }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 20px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 15px rgba(0,0,0,0.4);
+      line-height: 1.1;
+    }
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      margin-bottom: 32px;
+      opacity: 0.95;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ===== INTRO SECTION ===== */
+    .intro {
+      background: var(--color-secondary);
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-top: 40px;
+    }
+    .intro-card {
+      text-align: center;
+      padding: 24px;
+    }
+    .intro-icon {
+      width: 70px;
+      height: 70px;
+      background: var(--color-bg-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: var(--color-accent);
+      font-size: 1.5rem;
+    }
+    .intro-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+    .intro-card p { color: var(--color-text-muted); }
+
+    /* ===== PRODUCTS SECTION ===== */
+    .products { background: var(--color-bg-light); }
+    .product-filters {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 8px 20px;
+      background: var(--color-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: 30px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--color-primary);
+      color: var(--color-secondary);
+      border-color: var(--color-primary);
+    }
+    
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 32px;
+    }
+    .product-card {
+      background: var(--color-secondary);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+    .product-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--color-accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      z-index: 2;
+    }
+    .product-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img { transform: scale(1.05); }
+    
+    .product-info {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-category {
+      font-size: 0.8rem;
+      color: var(--color-accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .product-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .product-code {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-bottom: 12px;
+    }
+    .product-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 8px 0 16px;
+      color: var(--color-primary);
+    }
+    .product-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+    }
+    .btn-add-to-cart {
+      flex: 1;
+      padding: 10px;
+      background: var(--color-primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-add-to-cart:hover {
+      background: #333;
+      transform: translateY(-2px);
+    }
+    .btn-wishlist {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--color-bg-light);
+      border: none;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-wishlist:hover,
+    .btn-wishlist.active {
+      background: #ff6b6b;
+      color: #fff;
+    }
+
+    /* ===== CTA BANNER ===== */
+    .cta-banner {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      color: var(--color-secondary);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(201,169,126,0.15) 0%, transparent 70%);
+      z-index: 1;
+    }
+    .cta-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .cta-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      margin-bottom: 16px;
+    }
+    .cta-banner p {
+      font-size: 1.1rem;
+      margin-bottom: 28px;
+      opacity: 0.9;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #111;
+      color: #ccc;
+      padding: 60px 0 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 {
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    .footer-col h4::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--color-accent);
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li { margin-bottom: 12px; }
+    .footer-col a {
+      color: #ccc;
+      text-decoration: none;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-col a:hover {
+      color: var(--color-accent);
+      transform: translateX(4px);
+    }
+    .social-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      transition: var(--transition);
+    }
+    .social-links a:hover {
+      background: var(--color-accent);
+      transform: translateY(-3px);
+    }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+      color: #999;
+    }
+
+    /* ===== BACK TO TOP BUTTON ===== */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: #fff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 999;
+      box-shadow: var(--shadow-md);
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    .back-to-top:hover {
+      background: var(--color-accent);
+      transform: translateY(-5px);
+    }
+
+    /* ===== HOME FLOATING BUTTON (Mobile) ===== */
+    .home-btn {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      color: #fff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition);
+      z-index: 998;
+      text-decoration: none;
+    }
+    .home-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      background: #b89a6e;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 992px) {
+      .nav-links {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        padding: 30px 24px;
+        gap: 20px;
+        box-shadow: var(--shadow-md);
+        transform: translateY(-150%);
+        transition: var(--transition);
+        z-index: 999;
+      }
+      .nav-links.active { transform: translateY(0); }
+      .mobile-toggle { display: flex; }
+      .nav-actions { gap: 12px; }
+    }
+    
+    @media (max-width: 768px) {
+      .section-padding { padding: 60px 0; }
+      .hero { min-height: 550px; height: auto; padding: 100px 0 80px; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .product-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+      .home-btn { bottom: 90px; } /* Above back-to-top */
+    }
+    
+    @media (max-width: 480px) {
+      .header { padding: 0 16px; }
+      .logo { font-size: 1.3rem; }
+      .section-title { font-size: 1.75rem; }
+      .product-grid { grid-template-columns: 1fr; }
+      .btn { width: 100%; justify-content: center; }
+      .hero-buttons .btn { width: 100%; max-width: 300px; }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .floating { animation: float 3s ease-in-out infinite; }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <a href="#" class="logo">
+      <i class="fas fa-gem"></i>
+      MAMA <span>NASA</span>
+    </a>
+    
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="home.html" class="active">Home</a></li>
+        <li><a href="New Arrivals.html">New Arrivals</a></li>
+        <li><a href="Shop.html">Shop</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    
+    <div class="nav-actions">
+      <a href="#" class="nav-icon" aria-label="Search">
+        <i class="fas fa-search"></i>
+      </a>
+      <a href="#" class="nav-icon" aria-label="Wishlist">
+        <i class="far fa-heart"></i>
+        <span class="cart-count">3</span>
+      </a>
+      <a href="#" class="nav-icon" aria-label="Shopping Cart">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count">2</span>
+      </a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <img 
+      src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=1600&q=80" 
+      alt="Elegant woman in luxury fashion" 
+      class="hero-bg"
+      loading="eager"
+    >
+    <div class="hero-content">
+      <h1>MAMA NASA BOUTIQUE</h1>
+      <p>Elegant. Bold. Timeless.<br>Discover curated pieces designed to elevate your confidence.</p>
+      <div class="hero-buttons">
+        <a href="#newarrivals" class="btn">
+          <i class="fas fa-shopping-bag"></i> SHOP NEW ARRIVALS
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTRO SECTION ===== -->
+  <section class="section-padding intro" id="about">
+    <div class="container text-center">
+      <h2 class="section-title">WHERE CONFIDENCE MEETS STYLE</h2>
+      <p class="section-subtitle">
+        At Mama Nasa Boutique, every piece is hand-selected with quality, elegance, 
+        and modern femininity in mind. We bring you exclusive styles in limited quantities.
+      </p>
+      
+      <div class="intro-grid">
+        <div class="intro-card fade-in">
+          <div class="intro-icon floating">
+            <i class="fas fa-star"></i>
+          </div>
+          <h3>Premium Quality</h3>
+          <p>Luxury fabrics and expert craftsmanship in every stitch.</p>
+        </div>
+        <div class="intro-card fade-in">
+          <div class="intro-icon floating">
+            <i class="fas fa-shipping-fast"></i>
+          </div>
+          <h3>Fast Delivery</h3>
+          <p>Express shipping worldwide with careful packaging.</p>
+        </div>
+        <div class="intro-card fade-in">
+          <div class="intro-icon floating">
+            <i class="fas fa-undo"></i>
+          </div>
+          <h3>Easy Returns</h3>
+          <p>30-day hassle-free returns for your peace of mind.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS SECTION ===== -->
+  <section id="newarrivals" class="section-padding products">
+    <div class="container">
+      <h2 class="section-title text-center">NEW ARRIVALS</h2>
+      <p class="section-subtitle text-center">
+        Fresh styles just landed. Limited quantities available.
+      </p>
+      
+      <div class="product-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="dresses">Dresses</button>
+        <button class="filter-btn" data-filter="tops">Tops</button>
+        <button class="filter-btn" data-filter="bottoms">Bottoms</button>
+        <button class="filter-btn" data-filter="outerwear">Outerwear</button>
+      </div>
+      
+      <div class="product-grid">
+        <!-- Product 1 -->
+        <article class="product-card fade-in">
+          <span class="product-badge">NEW</span>
+          <img 
+            src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&q=80" 
+            alt="Luna Satin Dress in champagne" 
+            class="product-img"
+            loading="lazy"
+          >
+          <div class="product-info">
+            <span class="product-category">Dresses</span>
+            <h3 class="product-title">Luna Satin Dress</h3>
+            <p class="product-code">Code: MNB-DR-001</p>
+            <p class="product-price">$45.00</p>
+            <div class="product-actions">
+              <button class="btn-add-to-cart" aria-label="Add Luna Satin Dress to cart">
+                <i class="fas fa-bag-shopping"></i> Add
+              </button>
+              <button class="btn-wishlist" aria-label="Add to wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="product-card fade-in">
+          <span class="product-badge">SALE</span>
+          <img 
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80" 
+            alt="Zara Two-Piece Set in black" 
+            class="product-img"
+            loading="lazy"
+          >
+          <div class="product-info">
+            <span class="product-category">Sets</span>
+            <h3 class="product-title">Zara Two-Piece Set</h3>
+            <p class="product-code">Code: MNB-ST-002</p>
+            <p class="product-price"><s style="color:#999;margin-right:8px">$75</s>$55.00</p>
+            <div class="product-actions">
+              <button class="btn-add-to-cart" aria-label="Add Zara Two-Piece Set to cart">
+                <i class="fas fa-bag-shopping"></i> Add
+              </button>
+              <button class="btn-wishlist" aria-label="Add to wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="product-card fade-in">
+          <img 
+            src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=400&q=80" 
+            alt="Nova Denim Jacket" 
+            class="product-img"
+            loading="lazy"
+          >
+          <div class="product-info">
+            <span class="product-category">Outerwear</span>
+            <h3 class="product-title">Nova Denim Jacket</h3>
+            <p class="product-code">Code: MNB-JK-003</p>
+            <p class="product-price">$60.00</p>
+            <div class="product-actions">
+              <button class="btn-add-to-cart" aria-label="Add Nova Denim Jacket to cart">
+                <i class="fas fa-bag-shopping"></i> Add
+              </button>
+              <button class="btn-wishlist" aria-label="Add to wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="product-card fade-in">
+          <span class="product-badge">HOT</span>
+          <img 
+            src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400&q=80" 
+            alt="Aurora Silk Blouse" 
+            class="product-img"
+            loading="lazy"
+          >
+          <div class="product-info">
+            <span class="product-category">Tops</span>
+            <h3 class="product-title">Aurora Silk Blouse</h3>
+            <p class="product-code">Code: MNB-TP-004</p>
+            <p class="product-price">$38.00</p>
+            <div class="product-actions">
+              <button class="btn-add-to-cart" aria-label="Add Aurora Silk Blouse to cart">
+                <i class="fas fa-bag-shopping"></i> Add
+              </button>
+              <button class="btn-wishlist" aria-label="Add to wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 5 -->
+        <article class="product-card fade-in">
+          <img 
+            src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&q=80" 
+            alt="Celeste Wide-Leg Trousers" 
+            class="product-img"
+            loading="lazy"
+          >
+          <div class="product-info">
+            <span class="product-category">Bottoms</span>
+            <h3 class="product-title">Celeste Wide-Leg Trousers</h3>
+            <p class="product-code">Code: MNB-BT-005</p>
+            <p class="product-price">$52.00</p>
+            <div class="product-actions">
+              <button class="btn-add-to-cart" aria-label="Add Celeste Trousers to cart">
+                <i class="fas fa-bag-shopping"></i> Add
+              </button>
+              <button class="btn-wishlist" aria-label="Add to wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 6 -->
+        <article class="product-card fade-in">
+          <img 
+            src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400&q=80" 
+            alt="Vega Wrap Midi Dress" 
+            class="product-img"
+            loading="lazy"
+          >
+          <div class="product-info">
+            <span class="product-category">Dresses</span>
+            <h3 class="product-title">Vega Wrap Midi Dress</h3>
+            <p class="product-code">Code: MNB-DR-006</p>
+            <p class="product-price">$68.00</p>
+            <div class="product-actions">
+              <button class="btn-add-to-cart" aria-label="Add Vega Wrap Dress to cart">
+                <i class="fas fa-bag-shopping"></i> Add
+              </button>
+              <button class="btn-wishlist" aria-label="Add to wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 7 -->
+        <article class="product-card fade-in">
+          <span class="product-badge">NEW</span>
+          <img 
+            src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&q=80" 
+            alt="Orion Cashmere Sweater" 
+            class="product-img"
+            loading="lazy"
+          >
+          <div class="product-info">
+            <span class="product-category">Tops</span>
+            <h3 class="product-title">Orion Cashmere Sweater</h3>
+            <p class="product-code">Code: MNB-TP-007</p>
+            <p class="product-price">$89.00</p>
+            <div class="product-actions">
+              <button class="btn-add-to-cart" aria-label="Add Orion Sweater to cart">
+                <i class="fas fa-bag-shopping"></i> Add
+              </button>
+              <button class="btn-wishlist" aria-label="Add to wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 8 -->
+        <article class="product-card fade-in">
+          <img
+            src="ste%201.jpg" 
+            alt="Stella Leather Skirt" 
+            class="product-img"
+            loading="lazy"
+          >
+          <div class="product-info">
+            <span class="product-category">Bottoms</span>
+            <h3 class="product-title">Stella Leather Skirt</h3>
+            <p class="product-code">Code: MNB-BT-008</p>
+            <p class="product-price">$75.00</p>
+            <div class="product-actions">
+              <button class="btn-add-to-cart" aria-label="Add Stella Skirt to cart">
+                <i class="fas fa-bag-shopping"></i> Add
+              </button>
+              <button class="btn-wishlist" aria-label="Add to wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 9 -->
+        <article class="product-card fade-in">
+          <img 
+            src="bla%202.jpg" 
+            alt="Nebula Blazer" 
+            class="product-img"
+            loading="lazy"
+          >
+          <div class="product-info">
+            <span class="product-category">Outerwear</span>
+            <h3 class="product-title">Nebula Tailored Blazer</h3>
+            <p class="product-code">Code: MNB-JK-009</p>
+            <p class="product-price">$95.00</p>
+            <div class="product-actions">
+              <button class="btn-add-to-cart" aria-label="Add Nebula Blazer to cart">
+                <i class="fas fa-bag-shopping"></i> Add
+              </button>
+              <button class="btn-wishlist" aria-label="Add to wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 10 -->
+        <article class="product-card fade-in">
+          <span class="product-badge">LIMITED</span>
+          <img 
+            src="bla%202.jpg" 
+            alt="Lyra Maxi Dress" 
+            class="product-img"
+            loading="lazy"
+          >
+          <div class="product-info">
+            <span class="product-category">Dresses</span>
+            <h3 class="product-title">Lyra Evening Maxi Dress</h3>
+            <p class="product-code">Code: MNB-DR-010</p>
+            <p class="product-price">$120.00</p>
+            <div class="product-actions">
+              <button class="btn-add-to-cart" aria-label="Add Lyra Maxi Dress to cart">
+                <i class="fas fa-bag-shopping"></i> Add
+              </button>
+              <button class="btn-wishlist" aria-label="Add to wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 11 -->
+        <article class="product-card fade-in">
+          <img 
+            src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=400&q=80" 
+            alt="Cosmo Ribbed Tank" 
+            class="product-img"
+            loading="lazy"
+          >
+          <div class="product-info">
+            <span class="product-category">Tops</span>
+            <h3 class="product-title">Cosmo Ribbed Tank</h3>
+            <p class="product-code">Code: MNB-TP-011</p>
+            <p class="product-price">$28.00</p>
+            <div class="product-actions">
+              <button class="btn-add-to-cart" aria-label="Add Cosmo Tank to cart">
+                <i class="fas fa-bag-shopping"></i> Add
+              </button>
+              <button class="btn-wishlist" aria-label="Add to wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 12 -->
+        <article class="product-card fade-in">
+          <img 
+            src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80" 
+            alt="Polaris High-Waist Jeans" 
+            class="product-img"
+            loading="lazy"
+          >
+          <div class="product-info">
+            <span class="product-category">Bottoms</span>
+            <h3 class="product-title">Polaris High-Waist Jeans</h3>
+            <p class="product-code">Code: MNB-BT-012</p>
+            <p class="product-price">$65.00</p>
+            <div class="product-actions">
+              <button class="btn-add-to-cart" aria-label="Add Polaris Jeans to cart">
+                <i class="fas fa-bag-shopping"></i> Add
+              </button>
+              <button class="btn-wishlist" aria-label="Add to wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 13 -->
+        <article class="product-card fade-in">
+          <span class="product-badge">NEW</span>
+          <img 
+            src="qua%2034.jpg" 
+            alt="Quasar Trench Coat" 
+            class="product-img"
+            loading="lazy"
+          >
+          <div class="product-info">
+            <span class="product-category">Outerwear</span>
+            <h3 class="product-title">Quasar Classic Trench</h3>
+            <p class="product-code">Code: MNB-JK-013</p>
+            <p class="product-price">$110.00</p>
+            <div class="product-actions">
+              <button class="btn-add-to-cart" aria-label="Add Quasar Trench to cart">
+                <i class="fas fa-bag-shopping"></i> Add
+              </button>
+              <button class="btn-wishlist" aria-label="Add to wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 14 -->
+        <article class="product-card fade-in">
+          <img 
+            src="https://images.unsplash.com/photo-1618331835717-801e976710b2?w=400&q=80" 
+            alt="Solara Slip Dress" 
+            class="product-img"
+            loading="lazy"
+          >
+          <div class="product-info">
+            <span class="product-category">Dresses</span>
+            <h3 class="product-title">Solara Silk Slip Dress</h3>
+            <p class="product-code">Code: MNB-DR-014</p>
+            <p class="product-price">$78.00</p>
+            <div class="product-actions">
+              <button class="btn-add-to-cart" aria-label="Add Solara Slip Dress to cart">
+                <i class="fas fa-bag-shopping"></i> Add
+              </button>
+              <button class="btn-wishlist" aria-label="Add to wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 15 -->
+        <article class="product-card fade-in">
+          <img 
+            src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=400&q=80" 
+            alt="Andromeda Knit Cardigan" 
+            class="product-img"
+            loading="lazy"
+          >
+          <div class="product-info">
+            <span class="product-category">Tops</span>
+            <h3 class="product-title">Andromeda Knit Cardigan</h3>
+            <p class="product-code">Code: MNB-TP-015</p>
+            <p class="product-price">$58.00</p>
+            <div class="product-actions">
+              <button class="btn-add-to-cart" aria-label="Add Andromeda Cardigan to cart">
+                <i class="fas fa-bag-shopping"></i> Add
+              </button>
+              <button class="btn-wishlist" aria-label="Add to wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 16 (Bonus) -->
+        <article class="product-card fade-in">
+          <span class="product-badge">SALE</span>
+          <img 
+            src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80" 
+            alt="Eclipse Pleated Skirt" 
+            class="product-img"
+            loading="lazy"
+          >
+          <div class="product-info">
+            <span class="product-category">Bottoms</span>
+            <h3 class="product-title">Eclipse Pleated Midi Skirt</h3>
+            <p class="product-code">Code: MNB-BT-016</p>
+            <p class="product-price"><s style="color:#999;margin-right:8px">$70</s>$49.00</p>
+            <div class="product-actions">
+              <button class="btn-add-to-cart" aria-label="Add Eclipse Skirt to cart">
+                <i class="fas fa-bag-shopping"></i> Add
+              </button>
+              <button class="btn-wishlist" aria-label="Add to wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      
+      <div class="text-center" style="margin-top: 50px;">
+        <a href="#" class="btn btn-accent">
+          <i class="fas fa-sync-alt"></i> LOAD MORE
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="section-padding cta-banner">
+    <div class="cta-content">
+      <h2>LIMITED STOCK • EXCLUSIVE DROPS</h2>
+      <p>Once it's gone, it's gone. Join our VIP list for early access to new collections.</p>
+      <a href="#newarrivals" class="btn btn-outline">
+        <i class="fas fa-arrow-right"></i> VIEW ALL NEW ARRIVALS
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>MAMA NASA</h4>
+          <p style="color:#aaa;line-height:1.8;margin-top:16px;">
+            Elevating your wardrobe with curated luxury pieces that celebrate confidence and timeless style.
+          </p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#newarrivals"><i class="fas fa-chevron-right"></i> New Arrivals</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Best Sellers</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Sale</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Gift Cards</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Shipping Info</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Returns & Exchanges</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Size Guide</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p style="color:#aaa;margin:16px 0;">Subscribe for exclusive offers and early access.</p>
+          <form style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input 
+              type="email" 
+              placeholder="Your email address" 
+              style="flex:1;min-width:150px;padding:12px 16px;border-radius:8px;border:none;outline:none;"
+              aria-label="Email address"
+            >
+            <button type="submit" class="btn btn-sm" style="padding:12px 20px;">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Mama Nasa Boutique. All Rights Reserved. | <a href="#" style="color:#aaa;text-decoration:underline;">Privacy Policy</a> | <a href="#" style="color:#aaa;text-decoration:underline;">Terms of Service</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== FLOATING BUTTONS ===== -->
+  <!-- Home Button (Bottom Left) -->
+  <a href="home.html" class="home-btn" aria-label="Go to Home" title="Home">
+    <i class="fas fa-house"></i>
+  </a>
+  
+  <!-- Back to Top Button (Bottom Right) -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ===== HEADER SCROLL EFFECT =====
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // ===== MOBILE MENU TOGGLE =====
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    
+    mobileToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      // Animate hamburger to X
+      const spans = mobileToggle.querySelectorAll('span');
+      if (navLinks.classList.contains('active')) {
+        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+      } else {
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+      }
+    });
+
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        const spans = mobileToggle.querySelectorAll('span');
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+      });
+    });
+
+    // ===== BACK TO TOP BUTTON =====
+    const backToTop = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+    
+    backToTop.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ===== FADE-IN ON SCROLL ANIMATION =====
+    const fadeElements = document.querySelectorAll('.fade-in');
+    
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    
+    fadeElements.forEach(el => observer.observe(el));
+
+    // ===== PRODUCT FILTERS (Simple Demo) =====
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+    
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Update active state
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const filter = btn.dataset.filter;
+        
+        // Simple filter animation
+        productCards.forEach((card, index) => {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(20px)';
+          
+          setTimeout(() => {
+            if (filter === 'all' || card.querySelector('.product-category').textContent.toLowerCase().includes(filter)) {
+              card.style.display = 'flex';
+              setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+              }, 50);
+            } else {
+              card.style.display = 'none';
+            }
+          }, index * 50);
+        });
+      });
+    });
+
+    // ===== ADD TO CART INTERACTION =====
+    document.querySelectorAll('.btn-add-to-cart').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const originalText = this.innerHTML;
+        this.innerHTML = '<i class="fas fa-check"></i> Added!';
+        this.style.background = '#27ae60';
+        
+        // Update cart count
+        const cartCount = document.querySelector('.nav-actions .fa-shopping-bag').closest('.nav-icon').querySelector('.cart-count');
+        cartCount.textContent = parseInt(cartCount.textContent) + 1;
+        
+        setTimeout(() => {
+          this.innerHTML = originalText;
+          this.style.background = '';
+        }, 2000);
+      });
+    });
+
+    // ===== WISHLIST TOGGLE =====
+    document.querySelectorAll('.btn-wishlist').forEach(btn => {
+      btn.addEventListener('click', function() {
+        this.classList.toggle('active');
+        const icon = this.querySelector('i');
+        if (this.classList.contains('active')) {
+          icon.classList.remove('far');
+          icon.classList.add('fas');
+        } else {
+          icon.classList.remove('fas');
+          icon.classList.add('far');
+        }
+      });
+    });
+
+    // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href !== '#' && href.length > 1) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            const headerHeight = header.offsetHeight;
+            const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+            
+            window.scrollTo({
+              top: targetPosition,
+              behavior: 'smooth'
+            });
+          }
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

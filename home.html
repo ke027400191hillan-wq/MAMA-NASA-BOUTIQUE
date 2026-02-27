@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAMA NASA BOUTIQUE | Luxury Fashion Kenya</title>
+    <meta name="description" content="Exclusive luxury fashion for modern women in Sena, Mfangano Island.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ===== VARIABLES & RESET ===== */
+        :root {
+            --cream: #fdf8f3;
+            --rose: #b76e79;
+            --rose-dark: #9a5a63;
+            --soft-rose: #e8cfcf;
+            --gold: #c6a75e;
+            --dark: #2b2b2b;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* ===== ANNOUNCEMENT BAR ===== */
+        .announcement-bar {
+            background: var(--rose);
+            color: var(--white);
+            text-align: center;
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            position: relative;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+        }
+        .announcement-bar a { color: var(--gold); font-weight: 700; text-decoration: underline; margin-left: 5px; }
+        .announcement-close {
+            position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+            background: none; border: none; color: var(--white); cursor: pointer; font-size: 1.2rem; opacity: 0.8;
+        }
+        .announcement-close:hover { opacity: 1; }
+
+        /* ===== TOP BRAND BAR ===== */
+        .top-bar {
+            background: var(--white);
+            padding: 15px 5%;
+            text-align: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        .brand-container { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .logo-img { width: 160px; height: auto; transition: var(--transition); }
+        .logo-img:hover { transform: scale(1.02); }
+        .brand-name {
+            font-size: 2rem; color: var(--rose); letter-spacing: 3px;
+            font-weight: 700; text-transform: uppercase; line-height: 1;
+        }
+        .location-link {
+            font-size: 0.85rem; color: var(--gold); font-weight: 500;
+            display: flex; align-items: center; gap: 6px; transition: var(--transition);
+        }
+        .location-link:hover { color: var(--rose); gap: 10px; }
+
+        /* ===== MAIN NAVIGATION HEADER ===== */
+        header {
+            position: sticky; top: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 12px 5%;
+            transition: all 0.4s ease;
+        }
+        /* Shrinking effect on scroll */
+        header.scrolled { padding: 8px 5%; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        header.scrolled .logo-img { width: 130px; }
+        header.scrolled .brand-name { font-size: 1.6rem; }
+
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1400px; margin: 0 auto;
+        }
+
+        /* Desktop Links */
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            font-size: 0.9rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1.2px; color: var(--dark); position: relative; padding: 5px 0;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 50%;
+            transform: translateX(-50%); background-color: var(--rose); transition: var(--transition);
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover, .nav-links a.active { color: var(--rose); }
+
+        /* Right Side Icons */
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+        .nav-icon {
+            position: relative; font-size: 1.1rem; color: var(--dark);
+            cursor: pointer; padding: 8px; border-radius: 50%; transition: var(--transition);
+        }
+        .nav-icon:hover { color: var(--rose); background: var(--soft-rose); }
+
+        /* Cart Badge */
+        .cart-badge {
+            position: absolute; top: 0; right: 0; background: var(--rose); color: var(--white);
+            font-size: 0.65rem; font-weight: 700; width: 18px; height: 18px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+        /* Search Box Dropdown */
+        .search-box {
+            position: absolute; top: 100%; right: 5%; background: var(--white);
+            padding: 15px; border-radius: 8px; box-shadow: var(--shadow);
+            display: none; z-index: 1001; width: 280px; animation: slideDown 0.3s ease;
+        }
+        .search-box.active { display: block; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .search-box input {
+            width: 100%; padding: 10px 15px; border: 1px solid #ddd;
+            border-radius: 25px; outline: none; font-family: 'Montserrat', sans-serif;
+        }
+        .search-box input:focus { border-color: var(--rose); }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn { display: none; font-size: 1.4rem; cursor: pointer; color: var(--dark); padding: 5px; }
+
+        /* Mobile Slide-Out Menu */
+        .mobile-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 998;
+            opacity: 0; visibility: hidden; transition: var(--transition);
+        }
+        .mobile-overlay.active { opacity: 1; visibility: visible; }
+        .mobile-menu {
+            position: fixed; top: 0; right: -300px; width: 280px; height: 100%;
+            background: var(--white); z-index: 999; padding: 80px 30px 30px;
+            transition: var(--transition); box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            display: flex; flex-direction: column;
+        }
+        .mobile-menu.active { right: 0; }
+        .mobile-close {
+            position: absolute; top: 20px; right: 20px; font-size: 1.5rem;
+            cursor: pointer; background: none; border: none;
+        }
+        .mobile-menu .nav-links {
+            flex-direction: column; align-items: flex-start; gap: 25px; margin-top: 30px;
+        }
+        .mobile-menu .nav-links a { font-size: 1.1rem; }
+        .mobile-menu .nav-actions {
+            margin-top: auto; padding-top: 20px; border-top: 1px solid #eee; justify-content: flex-start;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+            url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')
+            center/cover no-repeat;
+            display: flex; justify-content: center; align-items: center;
+            text-align: center; color: var(--white); padding: 20px;
+        }
+        .hero-content { max-width: 800px; animation: fadeInUp 1s ease; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; margin-bottom: 35px; font-weight: 300; }
+
+        .btn {
+            display: inline-block; background: var(--rose); color: var(--white);
+            padding: 14px 35px; border-radius: 50px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1px;
+            transition: var(--transition); border: 2px solid var(--rose);
+        }
+        .btn:hover { background: transparent; color: var(--white); border-color: var(--white); }
+        .btn-secondary { background: var(--white); color: var(--rose); border: 2px solid var(--white); }
+        .btn-secondary:hover { background: var(--rose); color: var(--white); border-color: var(--rose); }
+
+        /* ===== PRODUCTS SECTION ===== */
+        .products { padding: 100px 5%; text-align: center; }
+        .section-title { font-size: 2.5rem; margin-bottom: 15px; color: var(--dark); }
+        .section-subtitle {
+            color: var(--gold); text-transform: uppercase; letter-spacing: 2px;
+            font-size: 0.9rem; margin-bottom: 50px; display: block;
+        }
+        .product-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px;
+        }
+        .product-card {
+            background: var(--white); border-radius: 8px; overflow: hidden;
+            box-shadow: var(--shadow); transition: var(--transition); position: relative;
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
+        .product-image-wrapper { height: 350px; overflow: hidden; position: relative; }
+        .product-card img {
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;
+        }
+        .product-card:hover img { transform: scale(1.05); }
+        .product-info { padding: 20px; }
+        .product-info h3 { font-size: 1.2rem; margin-bottom: 8px; font-weight: 600; }
+        .price { color: var(--rose); font-weight: 700; font-size: 1.1rem; }
+
+        /* ===== CTA SECTION ===== */
+        .cta {
+            background: linear-gradient(rgba(183, 110, 121, 0.9), rgba(183, 110, 121, 0.9)),
+            url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')
+            center/cover fixed;
+            color: var(--white); text-align: center; padding: 100px 20px;
+        }
+        .cta h2 { font-size: 2.8rem; margin-bottom: 20px; }
+        .cta .btn { background: var(--white); color: var(--rose); border-color: var(--white); }
+        .cta .btn:hover { background: var(--gold); color: var(--white); border-color: var(--gold); }
+
+        /* ===== FOOTER ===== */
+        footer { background: var(--dark); color: #ccc; padding: 70px 5% 30px; }
+        .footer-container {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 50px; margin-bottom: 50px;
+        }
+        .footer-col h4 { color: var(--white); font-size: 1.2rem; margin-bottom: 25px; letter-spacing: 1px; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { transition: var(--transition); font-size: 0.95rem; }
+        .footer-col ul li a:hover { color: var(--gold); padding-left: 5px; }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-links a {
+            width: 40px; height: 40px; background: rgba(255,255,255,0.1);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; transition: var(--transition);
+        }
+        .social-links a:hover { background: var(--rose); color: var(--white); }
+        .footer-bottom {
+            text-align: center; border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px; font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media(max-width: 992px) {
+            .nav-links { gap: 20px; }
+            .nav-links a { font-size: 0.85rem; }
+        }
+        @media(max-width: 768px) {
+            .announcement-bar { font-size: 0.8rem; padding: 6px 40px 6px 20px; }
+            .brand-name { font-size: 1.6rem; }
+            .logo-img { width: 140px; }
+            .mobile-menu-btn { display: block; }
+            .nav-links { display: none; } /* Hide desktop links */
+            .nav-actions .nav-icon:nth-child(2) { display: none; } /* Hide user icon on small mobile */
+            header.scrolled .brand-name { font-size: 1.4rem; }
+            header.scrolled .logo-img { width: 120px; }
+            .hero h1 { font-size: 2.5rem; }
+            .cta h2 { font-size: 2rem; }
+        }
+        @media(max-width: 480px) {
+            .brand-name { font-size: 1.4rem; }
+            .logo-img { width: 120px; }
+            .location-link { font-size: 0.8rem; }
+            .nav-actions { gap: 12px; }
+            .nav-icon { font-size: 1rem; padding: 6px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar" id="announcementBar">
+        🎉 Free Delivery on Orders Over KSh 5,000 | <a href="new-arrivals.html">Shop Now</a>
+        <button class="announcement-close" onclick="closeAnnouncement()" aria-label="Close">&times;</button>
+    </div>
+
+    <!-- Top Brand Section -->
+    <div class="top-bar">
+        <div class="brand-container">
+            <a href="index.html">
+                <!-- Replace src with your actual logo file path -->
+                <img src="20260226_1516_Image%20Generation_simple_compose_01kjcy0qv9f638k6fkaac52vqf%20(1).png" 
+                     alt="Mama Nasa Boutique Logo" 
+                     class="logo-img"
+                     onerror="this.style.display='none'">
+            </a>
+            <div class="brand-name">MAMA NASA BOUTIQUE</div>
+            <a href="https://www.google.com/maps/place/Sena,+Mfangano+Island" 
+               target="_blank" 
+               class="location-link">
+                <i class="fas fa-map-marker-alt"></i> Sena, Mfangano Island – Kenya
+            </a>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Header -->
+    <header id="mainHeader">
+        <nav>
+            <!-- Mobile Toggle -->
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Desktop Links -->
+            <ul class="nav-links">
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="Shop.html">Shop</a></li>
+                <li><a href="New%20Arrivals.html">New Arrivals</a></li>
+                <li><a href="About.html">About</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+
+            <!-- Action Icons -->
+            <div class="nav-actions">
+                <div class="nav-icon" onclick="toggleSearch()" title="Search">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="nav-icon" title="My Account">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="nav-icon" title="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge">2</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Search Dropdown -->
+        <div class="search-box" id="searchBox">
+            <input type="text" placeholder="Search for dresses, bags...">
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay & Drawer -->
+    <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-close" onclick="toggleMobileMenu()">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="new-arrivals.html">New Arrivals</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <div class="nav-icon"><i class="fas fa-search"></i></div>
+            <div class="nav-icon"><i class="fas fa-user"></i></div>
+            <div class="nav-icon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-badge">2</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Elegance in Every Moment</h1>
+            <p>Curated luxury fashion for the modern, confident woman.</p>
+            <a href="new-arrivals.html" class="btn">Shop Collection</a>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products">
+        <span class="section-subtitle">Exclusive Picks</span>
+        <h2 class="section-title">Featured Collection</h2>
+        
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Elegant Evening Dress">
+                </div>
+                <div class="product-info">
+                    <h3>Royal Evening Gown</h3>
+                    <p class="price">KSh 4,500</p>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Luxury Handbag">
+                </div>
+                <div class="product-info">
+                    <h3>Siena Leather Bag</h3>
+                    <p class="price">KSh 6,800</p>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Classic Heels">
+                </div>
+                <div class="product-info">
+                    <h3>Gold Stiletto Heels</h3>
+                    <p class="price">KSh 3,900</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 50px;">
+            <a href="new-arrivals.html" class="btn btn-secondary" style="color: var(--dark); border-color: var(--dark);">View All Products</a>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <h2>Because Every Mama Deserves Luxury</h2>
+        <p style="margin-bottom: 30px; font-size: 1.1rem;">Visit our boutique in Sena or order online today.</p>
+        <a href="new-arrivals.html" class="btn">Explore Full Collection</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>MAMA NASA BOUTIQUE</h4>
+                <p>Bringing elegance and confidence to women across Kenya. Quality fabrics, timeless designs.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="new-arrivals.html">New Arrivals</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Customer Care</h4>
+                <ul>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt" style="color:var(--gold)"></i> Sena, Mfangano Island</li>
+                    <li><i class="fas fa-phone" style="color:var(--gold)"></i> +254 700 000 000</li>
+                    <li><i class="fas fa-envelope" style="color:var(--gold)"></i> info@mamanasa.co.ke</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2026 MAMA NASA BOUTIQUE. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // 1. Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileOverlay');
+            const body = document.body;
+            
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            // Prevent scrolling when menu is open
+            if (menu.classList.contains('active')) {
+                body.style.overflow = 'hidden';
+            } else {
+                body.style.overflow = '';
+            }
+        }
+
+        // 2. Toggle Search Box
+        function toggleSearch() {
+            const searchBox = document.getElementById('searchBox');
+            searchBox.classList.toggle('active');
+            if (searchBox.classList.contains('active')) {
+                setTimeout(() => searchBox.querySelector('input').focus(), 100);
+            }
+        }
+
+        // 3. Close Search when clicking outside
+        document.addEventListener('click', function(e) {
+            const searchBox = document.getElementById('searchBox');
+            const searchIcon = e.target.closest('.fa-search')?.parentElement;
+            
+            if (searchBox.classList.contains('active') && 
+                !searchBox.contains(e.target) && 
+                !searchIcon) {
+                searchBox.classList.remove('active');
+            }
+        });
+
+        // 4. Close Announcement Bar
+        function closeAnnouncement() {
+            const bar = document.getElementById('announcementBar');
+            bar.style.maxHeight = '0';
+            bar.style.padding = '0';
+            bar.style.opacity = '0';
+            setTimeout(() => bar.remove(), 300);
+        }
+
+        // 5. Header Shrink on Scroll
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 6. Close mobile menu when a link is clicked
+        document.querySelectorAll('.mobile-menu .nav-links a').forEach(link => {
+            link.addEventListener('click', toggleMobileMenu);
+        });
+
+        // 7. Close mobile menu on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const menu = document.getElementById('mobileMenu');
+                if (menu.classList.contains('active')) toggleMobileMenu();
+                const search = document.getElementById('searchBox');
+                if (search.classList.contains('active')) search.classList.remove('active');
+            }
+        });
+
+        // Initialize: Check scroll position on load
+        window.addEventListener('load', function() {
+            if (window.scrollY > 50) {
+                document.getElementById('mainHeader').classList.add('scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>
